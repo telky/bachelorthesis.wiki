@@ -13,6 +13,7 @@ Intermodalität ist eine Kombination und Vernetzung aus den zuvor genannten Mobi
 Die Abbildung 1 verdeutlicht durch zwei Beispiele die intermodale Reiseempfehlung um von einem Startpunkt zum gewünschten Ziel zu gelangen.
 Die technische Umsetzung ist dort schon schwieriger. Das Zusammenspiel, genauer die Interoperabilität, das Zusammenspiel der verschiedenen Schnittstellen, ist die eigentliche Schwierigkeit. Um intermodal zu reisen, bedarf es einer nahtlosen Kommunikation verschiedenster Systemen, so dass schließlich eine intermodale Routenempfehlung gegeben werden kann. Es stellt sich ebenfalls die Frage, wie konsistent die jeweiligen Systeme sind, wenn sich zum Beispiel eine Baustelle auf der Route befindet.
 
+![IM](https://github.com/telky/bachelorthesis/blob/master/misc/im_example.png)
 
 Abbildung 1: Beispiele intermodaler Routen. Route 1 mittels öffentlicher Verkehrsmittel und dem Gebrauch eines Leihfahrrades. Route 2 zeigt hingegen ein Mix aus Individualverkehr, P+R, ÖPNV und Ride-Hailing.
 
@@ -31,11 +32,14 @@ Routenempfehlungen können, wie in der Einleitung bereits erwähnt, mono- oder m
 ### 3.1 Open Trip Planner
 Der Open Trip Planner (OTP) ist eine Open Source Software zur multi- und intermodalen Routenberechnung. Das Kartennetz bezieht sich der OTP aus den Daten von Open Street Map4. Zusätzliche Fahrpläne und –netze generieren sich durch GTFS5-Daten. Somit ermöglicht der Open Trip Planner die Routenberechnung für mehrere Verkehrsmittel, einschließlich Fußweg, mit dem Fahrrad, mit dem Personennahverkehr, oder in Kombination mit anderen Verkehrsmitteln. Der Standardalgorithmus im OTP ist der A*-Algorithmus. Dieser berechnet den kürzesten Pfad zwischen zwei Knoten in einem Graphen. Die abstrakte Architektur des OTP veranschaulicht die Abbildung 2. Der OTP besteht aus zwei Komponenten, einer Programmierschnittstelle (API) und einer Webanwendung, die die API über RESTful-Dienste miteinander verbindet. Die API lädt die Grafik Kartennetzes und berechnet die Routen. Die Webanwendung bietet eine interaktive, browserbasierte Benutzeroberfläche mit einer Kartenansicht [5]. Ein Nutzer des OTP kann eine Routenanfrage bei der Selektion des Start- und Zielpunktes auf der Karte beginnen.
 
+![OTP](https://github.com/telky/bachelorthesis/blob/master/misc/OTP.png)
 
 Abbildung 2: Abstrakte Architektur des Open Trip Planners, welcher sich mittels des Kartenmaterials von Open Street Map (OSM) und GTFS Daten zu einem multimodalen Routenplaner entwickelt.
 
 ### 3.2 Intermodaler Service
 Der intermodale Service, wie in der Abbildung 3 zu erkennen, kombiniert alle angefragten Schnittstellen, wie die des Individualverkehrs, Personenverkehrs und weitere Schnittstellen, wie z.B. Point-of-Interests für Bike and Ride, Park and Ride und Parkhäusern. Das Kartennetz wird dabei bei verschiedenen Providern angefragt. Je nach Anfrage wird der zu erwartende Service angesprochen. Der Routing Service dient somit als Broker. Diese Architektur abstrahiert die Funktion einer intermodalen Routenberechnung, heruntergebrochen auf deren Services. Wie beim OTP verwendet der intermodale Service den A*-Algorithmus.
+
+![IM-Service](https://github.com/telky/bachelorthesis/blob/master/misc/im_service.png)
 
 Abbildung 3: Abstrahierte Architektur eines möglichen intermodalen Service, für die Stadt Berlin, welcher auf Services des Individualverkehrs, Personenverkehrs und Point-of-Interest zurückgreift und somit als Schnittstelle fungiert.
 
@@ -43,6 +47,8 @@ Abbildung 3: Abstrahierte Architektur eines möglichen intermodalen Service, fü
 Die Betrachtung der beiden abstrahierten Architekturen des Open Trip Planners und des Intermodalen Services sollen Grundlage dieser Arbeit sein. Beide Architekturen werden hinsichtlich ausgewählter Qualitätsmerkmale verglichen.
 `„Ein Qualitätsmerkmal ist ein Satz von Eigenschaften eines Softwareprodukts, anhand dessen seine Qualität beschrieben und beurteilt wird. Ein Softwarequalitätsmerkmal kann über mehrere Stufen in Teilmerkmale verfeinert werden [6].“`
 Die Abbildung 4 zeigt alle identifizierbaren softwaretechnischen Qualitätsmerkmale, wobei in dieser Arbeit gezielte Qualitätsmerkmale gewählt und somit nicht alle Merkmale berücksichtigt werden. Einen genaueren Abriss der obergeordneten Qualitätsmerkmale liefert die ISO/IEC 9126 nach.
+
+![Quality](https://github.com/telky/bachelorthesis/blob/master/misc/quality.png)
 
 Abbildung 4: Grundlage der Softwarequalität ist der Qualitätsbaum aus Böhm [7].
 
